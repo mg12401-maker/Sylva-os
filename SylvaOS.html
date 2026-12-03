@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153d2b">
+  <meta name="build-version" content="2026-12-03.1">
+  <meta name="description" content="SylvaOS — a magical forest-inspired browser desktop.">
+  <title>SylvaOS — Enchanted Forest</title>
+  <!-- Single-file edition: styles, scripts and artwork are embedded. -->
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjMwIiBmaWxsPSIjMTc0YjM0Ii8+PHBhdGggZD0iTTY0IDEwMkMyNCA3OCAzMCAzNCA3NiAyMGMtNyAyNy0zIDM5IDE3IDQ4LTcgMTgtMTcgMjktMjkgMzRaIiBmaWxsPSIjYjhlN2FkIi8+PHBhdGggZD0iTTYyIDk5YzQtMjUgMTgtNDIgNDAtNTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U1ZjdkOSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNjMgNzRjLTEyLTEyLTIyLTE0LTM0LTExIDggMTggMjAgMjQgMzQgMTFaIiBmaWxsPSIjNzdiZDdiIi8+PC9zdmc+" type="image/svg+xml">
+  <style>
+:root{--forest:#174b34;--deep:#0e2d21;--leaf:#2f7650;--mint:#d9efdf;--sage:#a9cbb0;--cream:#f2f5e9;--glass:rgba(13,43,29,.72);--line:rgba(230,255,235,.19);--text:#f4fff4;--muted:#c1d8c5;--shadow:0 22px 70px rgba(0,0,0,.3);font-family:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;color:var(--text);background:#102e22}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #b7edc1;outline-offset:2px}.hidden{display:none!important}
+.desktop{height:100dvh;width:100%;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(7,35,23,.08),rgba(5,30,20,.32)),url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDkwMCI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE2M2UzMSIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMzNjc0NTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDJmMjUiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93Ij48c3RvcCBzdG9wLWNvbG9yPSIjZDVmNmE3IiBzdG9wLW9wYWNpdHk9Ii44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjdlOTliIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJoaWxsIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzOTdhNGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDJlMjEiLz48L2xpbmVhckdyYWRpZW50PgogPGZpbHRlciBpZD0iYmx1ciI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTgiLz48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI5MDAiIGZpbGw9InVybCgjc2t5KSIvPgo8Y2lyY2xlIGN4PSIxMDYwIiBjeT0iMjM1IiByPSIyNDAiIGZpbGw9InVybCgjZ2xvdykiLz4KPGcgb3BhY2l0eT0iLjQ1IiBmaWx0ZXI9InVybCgjYmx1cikiIGZpbGw9IiNiNWVhYTUiPjxjaXJjbGUgY3g9Ijg5MCIgY3k9IjI4MCIgcj0iODAiLz48Y2lyY2xlIGN4PSIxMjAwIiBjeT0iMzMwIiByPSIxMjAiLz48Y2lyY2xlIGN4PSI2MjAiIGN5PSIyNTAiIHI9IjgwIi8+PC9nPgo8cGF0aCBkPSJNMCA1NjAgUTI2MCA0MTAgNTIwIDU1MCBUMTA1MCA1MTAgVDE2MDAgNTQwIFY5MDAgSDBaIiBmaWxsPSIjMjg1YjNlIi8+CjxwYXRoIGQ9Ik0wIDY3MCBRMzMwIDUzMCA2NTAgNjYwIFQxMjUwIDYxMCBUMTYwMCA2NjAgVjkwMCBIMFoiIGZpbGw9InVybCgjaGlsbCkiLz4KPGcgZmlsbD0iIzBkMmEyMCI+CiA8cGF0aCBkPSJNNjAgMGg4MGwtMjAgMzkwaC00MnoiLz48cGF0aCBkPSJNMCAxNTBRMTAwIDIwIDIxMCAxNTBRMTUwIDY1IDc1IDIzNVEyMCAyNjAgMCAxNTBaIi8+CiA8cGF0aCBkPSJNMTMyMCAwaDEwMGwtMzUgNTAwaC01MHoiLz48cGF0aCBkPSJNMTIwMCAxNzBRMTMyMCAyMCAxNDUwIDE1MFExMzYwIDk1IDEyOTAgMjUwUTEyMjAgMjgwIDEyMDAgMTcwWiIvPgogPHBhdGggZD0iTTE1MTAgMGg3MGwtMTggNDMwaC00NHoiLz4KPC9nPgo8ZyBmaWxsPSIjMWM0YzMyIj4KIDxwYXRoIGQ9Ik0xODAgMTMwUTMwMCAtMTAgNDEwIDEzMFEzNDAgOTAgMzAwIDIxMFEyMzAgMjUwIDE4MCAxMzBaIi8+CiA8cGF0aCBkPSJNMTA4MCAxMDBRMTIwMCAtMjUgMTMyMCAxMTBRMTI0MCA3MCAxMjAwIDIzMFExMTIwIDI0MCAxMDgwIDEwMFoiLz4KIDxwYXRoIGQ9Ik0xNDAwIDMwMFExNTEwIDE1MCAxNjAwIDMwMFExNTMwIDI2MCAxNTAwIDQxMFExNDMwIDQyMCAxNDAwIDMwMFoiLz4KPC9nPgo8ZyBmaWxsPSIjNzhhZDY5IiBvcGFjaXR5PSIuOCI+CiA8cGF0aCBkPSJNNzAgNzYwcS03MC05MCAxMC0xNTBxLTEwIDg1IDU1IDExMHEtNjAgMC02NSA0MFoiLz48cGF0aCBkPSJNMTQ1MCA4MjBxLTIwLTEwMCA4MC0xMzBxLTQ1IDY1LTE1IDEzMHEtNDAtNDUtNjUgMFoiLz4KIDxwYXRoIGQ9Ik0zMjAgODUwcS0xMC0xMTAgOTAtMTQ1cS01MCA3NS0yNSAxNDBxLTQ1LTQwLTY1IDVaIi8+PHBhdGggZD0iTTEyNjAgODcwcS01LTExMCAxMDAtMTUwcS01NSA4MC0yMCAxNTBxLTUwLTQ1LTgwIDBaIi8+CjwvZz4KPCEtLSBnbG93aW5nIGZpcmVmbGllcyAtLT4KPGcgZmlsbD0iI2U1ZjhhNiI+PGNpcmNsZSBjeD0iNDgwIiBjeT0iMzgwIiByPSIzIi8+PGNpcmNsZSBjeD0iNTMwIiBjeT0iMzAwIiByPSIyIi8+PGNpcmNsZSBjeD0iNzYwIiBjeT0iNDQwIiByPSIzIi8+PGNpcmNsZSBjeD0iOTcwIiBjeT0iMzUwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTEzMCIgY3k9IjQ5MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjEzODAiIGN5PSI0MTAiIHI9IjIiLz48L2c+CjwhLS0gd29vZGxhbmQgZGVlciAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAxMCA2MTApIiBmaWxsPSIjYTliOTg3IiBzdHJva2U9IiMyNjNmMmIiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiA8cGF0aCBkPSJNMjAgMzBxNDAtMzUgMTA1LThsMzAgNDItMjUgMzVINDVMMTUgNzBaIi8+PHBhdGggZD0iTTExMCAzMGwyMi00OCAxOCAyLTEwIDU2WiIvPjxwYXRoIGQ9Ik0xMzctMTJxLTIwLTUwLTQ4LTU1cTI4IDQgNDIgMzJxLTUtMzYgMjAtNTVxLTE1IDMyIDAgNTVxMTQtMjQgMzYtMjdxLTIzIDE1LTI4IDQ5WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDdlMGI2IiBzdHJva2Utd2lkdGg9IjciLz4KIDxwYXRoIGQ9Ik00MiA4OGwtNSAxMDVoMTRsMTYtOTVNMTE4IDkxbDUgMTAyaDE0bC0yLTEwNSIgZmlsbD0iIzhlOWQ3MiIvPjxwYXRoIGQ9Ik0xNDcgMjhsMzUtMTggMTYgMTQtMzUgMThaIi8+CiA8Y2lyY2xlIGN4PSIxNDUiIGN5PSIyIiByPSI0IiBmaWxsPSIjMTcyZDIwIiBzdHJva2U9Im5vbmUiLz4KPC9nPgo8IS0tIGZveCBjdXJsZWQgaW4gZ3Jhc3MgLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU3MCA3MDApIj4KIDxlbGxpcHNlIGN4PSIwIiBjeT0iMzAiIHJ4PSI3NCIgcnk9IjM2IiBmaWxsPSIjYzc3YjQzIi8+PHBhdGggZD0iTS01OCAyNXEtODUtMTgtNjQtODBxMTctNDAgNTAtNHEtMzggNS0xNiAzOXEyMCAyNyA0OSAxM1oiIGZpbGw9IiNlNmE0NWUiLz4KIDxwYXRoIGQ9Ik0zMCAxMHEzMC01MCA2Ny0yMHEyMiAyMi04IDQ4bC0zOCAxNVoiIGZpbGw9IiNkOThiNGIiLz48cGF0aCBkPSJNNDUtOGwxMC0zOCAyNSAyMiAyMS0xNSA0IDQzLTMwIDE3WiIgZmlsbD0iI2NmNzc0MSIvPgogPHBhdGggZD0iTTYzIDNsMTAtMjAgMTMgMTUtOSAxM1oiIGZpbGw9IiNmZmYwZDYiLz48Y2lyY2xlIGN4PSI3OCIgY3k9Ii0xIiByPSIzIiBmaWxsPSIjMWMyYzIwIi8+CjwvZz4KPCEtLSBmb3JlZ3JvdW5kIGZlcm5zIC0tPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4M2I3N2EiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KIDxwYXRoIGQ9Ik05MCA5MDBRMTQwIDc3MCAxMTAgNjcwTTExMCA3ODBxLTc1LTU1LTg1LTEyME0xMTIgODE1cTcwLTgwIDEzMC03NU0xNTAwIDkwMHEtNTUtMTIwLTM1LTIzME0xNDYwIDc4MHEtODUtMzAtMTEwLTEwME0xNDcwIDgyNXE2NS03NSAxMjAtNzUiLz4KPC9nPgo8ZyBmaWxsPSIjNmNhMzZiIj4KIDxlbGxpcHNlIGN4PSI1NSIgY3k9IjY3MCIgcng9IjQyIiByeT0iMTciIHRyYW5zZm9ybT0icm90YXRlKDI4IDU1IDY3MCkiLz48ZWxsaXBzZSBjeD0iMjM2IiBjeT0iNzQwIiByeD0iNDMiIHJ5PSIxNyIgdHJhbnNmb3JtPSJyb3RhdGUoLTIyIDIzNiA3NDApIi8+CiA8ZWxsaXBzZSBjeD0iMTM1MCIgY3k9IjY3NSIgcng9IjQ1IiByeT0iMTciIHRyYW5zZm9ybT0icm90YXRlKDI1IDEzNTAgNjc1KSIvPjxlbGxpcHNlIGN4PSIxNTYwIiBjeT0iNzUwIiByeD0iNDQiIHJ5PSIxNyIgdHJhbnNmb3JtPSJyb3RhdGUoLTI1IDE1NjAgNzUwKSIvPgo8L2c+Cjwvc3ZnPg==") center/cover no-repeat;isolation:isolate}
+.desktop:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 15%,rgba(202,255,197,.16),transparent 35%),linear-gradient(0deg,rgba(3,25,17,.25),transparent 45%);pointer-events:none;z-index:-1}
+.desktop-top{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:relative;z-index:2}.brand-chip{font:700 14px Manrope,sans-serif;letter-spacing:.4px;color:#f1fff0;text-shadow:0 2px 10px #153d2b}.brand-leaf{font-size:23px;margin-right:7px;color:#c6f0c6}.top-right{display:flex;align-items:center;gap:14px;color:#e4f3e3;font-size:12px}.icon-button,.tray-button,.task-clock,.taskbar-start{border:0;background:transparent}.icon-button{font-size:20px;position:relative}.icon-button i{position:absolute;width:6px;height:6px;border-radius:50%;background:#c7f48c;right:0;top:2px}
+.desktop-icons{position:absolute;top:65px;left:18px;display:grid;grid-template-columns:repeat(1,82px);gap:10px;z-index:2}.desktop-icon{width:78px;min-height:78px;border:1px solid transparent;border-radius:13px;background:rgba(11,45,29,.13);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;text-shadow:0 2px 5px #092416}.desktop-icon:hover,.desktop-icon:focus-visible{background:rgba(219,255,221,.16);border-color:rgba(226,255,226,.24)}.app-glyph{font-size:29px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))}
+.widget-stack{position:absolute;right:28px;top:82px;width:min(290px,30vw);display:grid;gap:12px;z-index:1}.forest-widget,.mini-clock{background:rgba(10,48,31,.47);border:1px solid rgba(226,255,229,.2);backdrop-filter:blur(18px);border-radius:18px;padding:17px;box-shadow:0 12px 35px rgba(0,0,0,.14)}.widget-kicker{font-size:9px;letter-spacing:1.6px;color:#c1e8c5;font-weight:700}.widget-quote{font:700 19px/1.3 Manrope;margin:10px 0 12px}.widget-foot{font-size:10px;color:#d4e9d5}.mini-clock #widgetTime{font:700 34px Manrope}.mini-clock #widgetDate{font-size:11px;color:#d2e9d4}
+.taskbar{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);height:62px;min-width:min(550px,calc(100vw - 24px));max-width:calc(100vw - 24px);padding:7px 12px;display:flex;align-items:center;gap:9px;border-radius:20px;background:rgba(8,39,26,.75);border:1px solid rgba(228,255,231,.23);backdrop-filter:blur(24px);box-shadow:0 15px 45px rgba(0,0,0,.3);z-index:1000}.taskbar-start{width:43px;height:43px;border-radius:14px;background:rgba(196,244,199,.15);font-size:30px;color:#d6f8d8;flex:none}.taskbar-start:hover,.tray-button:hover{background:rgba(210,255,215,.2)}.taskbar-apps{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;min-width:0}.taskbar-app{height:43px;min-width:43px;padding:0 8px;border:0;border-radius:13px;background:transparent;font-size:20px;position:relative}.taskbar-app.active{background:rgba(220,255,224,.18)}.taskbar-app.active:after{content:"";position:absolute;bottom:3px;left:35%;width:30%;height:3px;border-radius:3px;background:#b9efbd}.taskbar-tray{display:flex;align-items:center;gap:3px;flex:none}.tray-button{height:38px;width:34px;border-radius:10px;font-size:17px}.task-clock{padding:3px 7px;border-radius:9px;display:flex;flex-direction:column;align-items:flex-end;min-width:65px}.task-clock strong{font-size:12px}.task-clock small{font-size:9px;color:#d0e5d2}
+.start-menu,.notification-panel,.desktop-switcher,.power-menu{position:absolute;z-index:1100;background:rgba(13,45,30,.94);border:1px solid rgba(221,255,226,.2);backdrop-filter:blur(26px);box-shadow:var(--shadow);border-radius:22px}.start-menu{bottom:87px;left:50%;transform:translateX(-50%);width:min(430px,calc(100vw - 24px));padding:20px}.start-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.start-head strong{display:block;font:700 17px Manrope}.start-head small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.start-head span{font-size:28px}.search-box{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(220,255,225,.2);background:rgba(239,255,240,.1);color:white;margin-bottom:18px}.search-box::placeholder{color:#b6cfba}.start-label{font-size:9px;letter-spacing:1.5px;color:#b7d6bb;font-weight:700;margin-bottom:11px}.start-app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.start-app{border:0;background:transparent;border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px}.start-app:hover{background:rgba(224,255,227,.13)}.start-app span:first-child{font-size:25px}.start-bottom{border-top:1px solid var(--line);margin-top:17px;padding-top:13px;display:flex;align-items:center;justify-content:space-between;color:#c2dbc5;font-size:10px}.power-button{border:0;border-radius:10px;background:rgba(255,255,255,.1);padding:8px 11px}.power-menu{bottom:87px;left:calc(50% + 180px);padding:8px;display:grid;gap:3px}.power-menu button,.desktop-choices button{background:transparent;border:0;border-radius:10px;text-align:left;padding:10px;font-size:12px}.power-menu button:hover,.desktop-choices button:hover{background:rgba(220,255,225,.13)}
+.notification-panel{right:18px;bottom:88px;width:min(330px,calc(100vw - 30px));padding:17px}.panel-heading{display:flex;justify-content:space-between;align-items:center}.small-close{background:transparent;border:0;font-size:20px}.notification-list{max-height:250px;overflow:auto}.notification-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.notification-item small{display:block;color:var(--muted);margin-top:4px}.muted{color:var(--muted);font-size:12px}.soft-button{background:rgba(210,255,216,.12);border:1px solid rgba(220,255,225,.16);padding:9px 12px;border-radius:10px;font-size:11px}.desktop-switcher{bottom:88px;left:50%;transform:translateX(-50%);padding:15px;width:min(400px,calc(100vw - 25px))}.switcher-title{font-weight:700;margin:2px 0 10px}.desktop-choices{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.desktop-choices button{border:1px solid var(--line);flex:1;text-align:center}.desktop-choices button.selected{background:rgba(187,244,193,.2);border-color:#9ed9a7}
+.windows-layer{position:absolute;inset:0;z-index:10;pointer-events:none}.app-window{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100vw - 34px));height:min(540px,calc(100dvh - 125px));min-width:290px;min-height:220px;background:rgba(244,249,241,.96);color:#193b2b;border:1px solid rgba(255,255,255,.7);border-radius:17px;box-shadow:0 24px 75px rgba(0,0,0,.35);overflow:hidden;pointer-events:auto;display:flex;flex-direction:column;resize:both}.app-window.active-window{box-shadow:0 26px 85px rgba(0,0,0,.42),0 0 0 2px rgba(199,244,202,.25)}.app-window.maximized{left:12px!important;top:55px!important;transform:none!important;width:calc(100vw - 24px)!important;height:calc(100dvh - 140px)!important;resize:none;border-radius:14px}.window-titlebar{height:45px;min-height:45px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 15px;background:linear-gradient(90deg,#e3eee2,#f2f6ee);border-bottom:1px solid #d9e5d8;cursor:grab;user-select:none}.window-title{font:700 12px Manrope;display:flex;align-items:center;gap:8px}.window-controls{display:flex;gap:4px}.window-controls button{width:29px;height:27px;border:0;border-radius:7px;background:transparent;color:#31533d}.window-controls button:hover{background:#dbe8da}.window-controls button:last-child:hover{background:#d66a62;color:white}.window-body{padding:16px;overflow:auto;flex:1;background:rgba(249,251,247,.96)}.window-body h2{font:700 19px Manrope;margin:0 0 12px}.window-body h3{font:700 13px Manrope}.window-body p,.window-body label{font-size:12px}.window-body input,.window-body textarea,.window-body select{color:#183c2a}.window-body input:not([type=file]),.window-body textarea,.window-body select{border:1px solid #cbdacb;border-radius:9px;padding:9px;background:white;max-width:100%}.window-body textarea{width:100%;min-height:180px;resize:vertical}.window-body button{color:#19442d}.window-body .primary-button{background:#246844;color:white;border:0;border-radius:9px;padding:10px 14px}.window-body .soft-button{color:#1c4a31;background:#e7f1e5;border-color:#d4e5d2}.app-toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.app-toolbar button,.file-button{border:1px solid #d0dfd0;background:#edf4eb;border-radius:9px;padding:8px 10px;font-size:11px}.file-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:9px}.file-tile{border:1px solid #dce7da;background:white;border-radius:12px;padding:14px 8px;text-align:center;font-size:11px;cursor:pointer;overflow-wrap:anywhere}.file-tile span{display:block;font-size:26px;margin-bottom:6px}.file-drop{border:2px dashed #b4cfb5;border-radius:13px;padding:18px;text-align:center;color:#54735b;font-size:12px;margin-bottom:12px}.calc{max-width:330px;margin:auto}.calc-display{width:100%;font-size:26px!important;text-align:right;margin-bottom:10px}.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.calc-grid button{padding:15px 5px;border:0;border-radius:10px;background:#e6efe4;font-size:15px}.calc-grid button.operator{background:#d1e7d0}.calc-grid button.equals{background:#276c45;color:white}.photo-stage{height:330px;background:#e6eee3;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.photo-stage img{max-width:100%;max-height:100%;transform-origin:center;transition:transform .15s}.media-stage{background:#183b2b;border-radius:13px;padding:24px;color:white;text-align:center}.media-stage video,.media-stage audio{width:100%;max-height:290px}.media-stage .media-icon{font-size:48px}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #e1e9df}.setting-row label{font-weight:600}.setting-row small{display:block;color:#66806b;font-weight:400;margin-top:3px}.app-card{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #dce8da;border-radius:12px;margin-bottom:8px;background:white}.app-card .app-emoji{font-size:25px}.app-card div{flex:1}.app-card strong{font-size:12px}.app-card small{display:block;color:#708472;font-size:10px}.game-frame{width:100%;height:280px;border:1px solid #d6e3d4;border-radius:10px;background:white}.toast{position:absolute;bottom:91px;left:50%;transform:translateX(-50%) translateY(15px);background:rgba(12,45,29,.94);border:1px solid var(--line);padding:11px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:2000;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.boot-screen{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 42%,#285d3b,#102d21 65%,#081c14);z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#efffee}.boot-orb{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:50px;color:#d7ffd1;background:radial-gradient(circle,#6eb878,#1c5735 70%);box-shadow:0 0 30px #6cb978,0 0 90px rgba(115,220,131,.35);animation:breathe 2.4s ease-in-out infinite}.boot-brand{font:800 32px Manrope;margin-top:20px;letter-spacing:1px}.boot-subtitle{font-size:12px;color:#bdddc1;margin-top:5px}.boot-progress{width:150px;height:3px;border-radius:4px;background:#476c50;margin-top:27px;overflow:hidden}.boot-progress span{display:block;width:40%;height:100%;background:#d1f5ce;animation:loading 1.7s ease-in-out infinite}.boot-skip{position:absolute;bottom:30px;background:transparent;border:1px solid #7aa785;border-radius:20px;padding:8px 15px;color:#d9f2dc;font-size:11px}@keyframes breathe{50%{transform:scale(1.08);filter:brightness(1.2)}}@keyframes loading{from{transform:translateX(-110%)}to{transform:translateX(360%)}}.lock-screen{position:fixed;inset:0;z-index:4500;background:linear-gradient(rgba(8,36,23,.42),rgba(8,36,23,.7)),url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDkwMCI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE2M2UzMSIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMzNjc0NTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDJmMjUiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93Ij48c3RvcCBzdG9wLWNvbG9yPSIjZDVmNmE3IiBzdG9wLW9wYWNpdHk9Ii44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjdlOTliIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJoaWxsIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzOTdhNGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDJlMjEiLz48L2xpbmVhckdyYWRpZW50PgogPGZpbHRlciBpZD0iYmx1ciI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTgiLz48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI5MDAiIGZpbGw9InVybCgjc2t5KSIvPgo8Y2lyY2xlIGN4PSIxMDYwIiBjeT0iMjM1IiByPSIyNDAiIGZpbGw9InVybCgjZ2xvdykiLz4KPGcgb3BhY2l0eT0iLjQ1IiBmaWx0ZXI9InVybCgjYmx1cikiIGZpbGw9IiNiNWVhYTUiPjxjaXJjbGUgY3g9Ijg5MCIgY3k9IjI4MCIgcj0iODAiLz48Y2lyY2xlIGN4PSIxMjAwIiBjeT0iMzMwIiByPSIxMjAiLz48Y2lyY2xlIGN4PSI2MjAiIGN5PSIyNTAiIHI9IjgwIi8+PC9nPgo8cGF0aCBkPSJNMCA1NjAgUTI2MCA0MTAgNTIwIDU1MCBUMTA1MCA1MTAgVDE2MDAgNTQwIFY5MDAgSDBaIiBmaWxsPSIjMjg1YjNlIi8+CjxwYXRoIGQ9Ik0wIDY3MCBRMzMwIDUzMCA2NTAgNjYwIFQxMjUwIDYxMCBUMTYwMCA2NjAgVjkwMCBIMFoiIGZpbGw9InVybCgjaGlsbCkiLz4KPGcgZmlsbD0iIzBkMmEyMCI+CiA8cGF0aCBkPSJNNjAgMGg4MGwtMjAgMzkwaC00MnoiLz48cGF0aCBkPSJNMCAxNTBRMTAwIDIwIDIxMCAxNTBRMTUwIDY1IDc1IDIzNVEyMCAyNjAgMCAxNTBaIi8+CiA8cGF0aCBkPSJNMTMyMCAwaDEwMGwtMzUgNTAwaC01MHoiLz48cGF0aCBkPSJNMTIwMCAxNzBRMTMyMCAyMCAxNDUwIDE1MFExMzYwIDk1IDEyOTAgMjUwUTEyMjAgMjgwIDEyMDAgMTcwWiIvPgogPHBhdGggZD0iTTE1MTAgMGg3MGwtMTggNDMwaC00NHoiLz4KPC9nPgo8ZyBmaWxsPSIjMWM0YzMyIj4KIDxwYXRoIGQ9Ik0xODAgMTMwUTMwMCAtMTAgNDEwIDEzMFEzNDAgOTAgMzAwIDIxMFEyMzAgMjUwIDE4MCAxMzBaIi8+CiA8cGF0aCBkPSJNMTA4MCAxMDBRMTIwMCAtMjUgMTMyMCAxMTBRMTI0MCA3MCAxMjAwIDIzMFExMTIwIDI0MCAxMDgwIDEwMFoiLz4KIDxwYXRoIGQ9Ik0xNDAwIDMwMFExNTEwIDE1MCAxNjAwIDMwMFExNTMwIDI2MCAxNTAwIDQxMFExNDMwIDQyMCAxNDAwIDMwMFoiLz4KPC9nPgo8ZyBmaWxsPSIjNzhhZDY5IiBvcGFjaXR5PSIuOCI+CiA8cGF0aCBkPSJNNzAgNzYwcS03MC05MCAxMC0xNTBxLTEwIDg1IDU1IDExMHEtNjAgMC02NSA0MFoiLz48cGF0aCBkPSJNMTQ1MCA4MjBxLTIwLTEwMCA4MC0xMzBxLTQ1IDY1LTE1IDEzMHEtNDAtNDUtNjUgMFoiLz4KIDxwYXRoIGQ9Ik0zMjAgODUwcS0xMC0xMTAgOTAtMTQ1cS01MCA3NS0yNSAxNDBxLTQ1LTQwLTY1IDVaIi8+PHBhdGggZD0iTTEyNjAgODcwcS01LTExMCAxMDAtMTUwcS01NSA4MC0yMCAxNTBxLTUwLTQ1LTgwIDBaIi8+CjwvZz4KPCEtLSBnbG93aW5nIGZpcmVmbGllcyAtLT4KPGcgZmlsbD0iI2U1ZjhhNiI+PGNpcmNsZSBjeD0iNDgwIiBjeT0iMzgwIiByPSIzIi8+PGNpcmNsZSBjeD0iNTMwIiBjeT0iMzAwIiByPSIyIi8+PGNpcmNsZSBjeD0iNzYwIiBjeT0iNDQwIiByPSIzIi8+PGNpcmNsZSBjeD0iOTcwIiBjeT0iMzUwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTEzMCIgY3k9IjQ5MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjEzODAiIGN5PSI0MTAiIHI9IjIiLz48L2c+CjwhLS0gd29vZGxhbmQgZGVlciAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAxMCA2MTApIiBmaWxsPSIjYTliOTg3IiBzdHJva2U9IiMyNjNmMmIiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiA8cGF0aCBkPSJNMjAgMzBxNDAtMzUgMTA1LThsMzAgNDItMjUgMzVINDVMMTUgNzBaIi8+PHBhdGggZD0iTTExMCAzMGwyMi00OCAxOCAyLTEwIDU2WiIvPjxwYXRoIGQ9Ik0xMzctMTJxLTIwLTUwLTQ4LTU1cTI4IDQgNDIgMzJxLTUtMzYgMjAtNTVxLTE1IDMyIDAgNTVxMTQtMjQgMzYtMjdxLTIzIDE1LTI4IDQ5WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDdlMGI2IiBzdHJva2Utd2lkdGg9IjciLz4KIDxwYXRoIGQ9Ik00MiA4OGwtNSAxMDVoMTRsMTYtOTVNMTE4IDkxbDUgMTAyaDE0bC0yLTEwNSIgZmlsbD0iIzhlOWQ3MiIvPjxwYXRoIGQ9Ik0xNDcgMjhsMzUtMTggMTYgMTQtMzUgMThaIi8+CiA8Y2lyY2xlIGN4PSIxNDUiIGN5PSIyIiByPSI0IiBmaWxsPSIjMTcyZDIwIiBzdHJva2U9Im5vbmUiLz4KPC9nPgo8IS0tIGZveCBjdXJsZWQgaW4gZ3Jhc3MgLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU3MCA3MDApIj4KIDxlbGxpcHNlIGN4PSIwIiBjeT0iMzAiIHJ4PSI3NCIgcnk9IjM2IiBmaWxsPSIjYzc3YjQzIi8+PHBhdGggZD0iTS01OCAyNXEtODUtMTgtNjQtODBxMTctNDAgNTAtNHEtMzggNS0xNiAzOXEyMCAyNyA0OSAxM1oiIGZpbGw9IiNlNmE0NWUiLz4KIDxwYXRoIGQ9Ik0zMCAxMHEzMC01MCA2Ny0yMHEyMiAyMi04IDQ4bC0zOCAxNVoiIGZpbGw9IiNkOThiNGIiLz48cGF0aCBkPSJNNDUtOGwxMC0zOCAyNSAyMiAyMS0xNSA0IDQzLTMwIDE3WiIgZmlsbD0iI2NmNzc0MSIvPgogPHBhdGggZD0iTTYzIDNsMTAtMjAgMTMgMTUtOSAxM1oiIGZpbGw9IiNmZmYwZDYiLz48Y2lyY2xlIGN4PSI3OCIgY3k9Ii0xIiByPSIzIiBmaWxsPSIjMWMyYzIwIi8+CjwvZz4KPCEtLSBmb3JlZ3JvdW5kIGZlcm5zIC0tPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4M2I3N2EiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KIDxwYXRoIGQ9Ik05MCA5MDBRMTQwIDc3MCAxMTAgNjcwTTExMCA3ODBxLTc1LTU1LTg1LTEyME0xMTIgODE1cTcwLTgwIDEzMC03NU0xNTAwIDkwMHEtNTUtMTIwLTM1LTIzME0xNDYwIDc4MHEtODUtMzAtMTEwLTEwME0xNDcwIDgyNXE2NS03NSAxMjAtNzUiLz4KPC9nPgo8ZyBmaWxsPSIjNmNhMzZiIj4KIDxlbGxpcHNlIGN4PSI1NSIgY3k9IjY3MCIgcng9IjQyIiByeT0iMTciIHRyYW5zZm9ybT0icm90YXRlKDI4IDU1IDY3MCkiLz48ZWxsaXBzZSBjeD0iMjM2IiBjeT0iNzQwIiByeD0iNDMiIHJ5PSIxNyIgdHJhbnNmb3JtPSJyb3RhdGUoLTIyIDIzNiA3NDApIi8+CiA8ZWxsaXBzZSBjeD0iMTM1MCIgY3k9IjY3NSIgcng9IjQ1IiByeT0iMTciIHRyYW5zZm9ybT0icm90YXRlKDI1IDEzNTAgNjc1KSIvPjxlbGxpcHNlIGN4PSIxNTYwIiBjeT0iNzUwIiByeD0iNDQiIHJ5PSIxNyIgdHJhbnNmb3JtPSJyb3RhdGUoLTI1IDE1NjAgNzUwKSIvPgo8L2c+Cjwvc3ZnPg==") center/cover;display:grid;place-items:center;text-align:center}.lock-content h1{font:800 34px Manrope;margin:8px}.lock-mark{font-size:45px;color:#d9ffd9}.lock-content #lockTime{font:700 55px Manrope;margin:10px 0 0}.lock-content #lockDate{margin:0 0 25px;color:#d5ead6}.pin-area{display:grid;gap:9px;width:240px;margin:auto}.pin-area input{text-align:center;padding:12px;border:0;border-radius:10px}.pin-area small{color:#ffe2d8}.primary-button{background:#d9f3d9;color:#173e2a;border:0;border-radius:10px;padding:11px 17px;font-weight:700}
+body.light-mode .desktop{filter:brightness(1.08)}body.light-mode .taskbar{background:rgba(231,246,230,.78);color:#173e2a}body.light-mode .taskbar-start,body.light-mode .tray-button,body.light-mode .task-clock{color:#173e2a}body.light-mode .start-menu,body.light-mode .notification-panel,body.light-mode .desktop-switcher,body.light-mode .power-menu{background:rgba(235,246,233,.96);color:#193d2a}body.light-mode .start-head small,body.light-mode .start-label,body.light-mode .start-bottom,body.light-mode .muted{color:#55745c}body.light-mode .search-box{background:white;color:#183c2a;border-color:#c8ddc9}body.light-mode .search-box::placeholder{color:#79917d}
+@media(max-width:650px){.desktop-icons{grid-template-columns:repeat(4,68px);top:58px;left:8px;gap:5px}.desktop-icon{width:65px;min-height:65px;font-size:10px}.widget-stack{top:auto;bottom:92px;right:12px;width:180px}.forest-widget{padding:11px}.widget-quote{font-size:14px}.widget-foot,.widget-kicker{font-size:8px}.mini-clock{padding:10px}.mini-clock #widgetTime{font-size:24px}.taskbar{height:57px;bottom:7px;padding:5px 7px;gap:4px}.taskbar-start{width:37px;height:39px}.taskbar-app{min-width:34px;padding:0 5px;font-size:17px}.tray-button{width:27px}.task-clock{min-width:49px;padding:2px}.task-clock strong{font-size:10px}.task-clock small{font-size:8px}.start-menu{bottom:72px}.notification-panel,.desktop-switcher{bottom:72px}.app-window{height:min(520px,calc(100dvh - 100px));width:calc(100vw - 20px)}.app-window.maximized{top:42px!important;height:calc(100dvh - 110px)!important}.power-menu{bottom:72px;left:auto;right:10px}.window-body{padding:11px}.photo-stage{height:240px}}
+
+  </style>
+</head>
+<body>
+  <div id="boot" class="boot-screen" aria-label="Starting SylvaOS">
+    <div class="boot-orb">✦</div>
+    <div class="boot-brand">SylvaOS</div>
+    <div class="boot-subtitle">Where technology meets nature</div>
+    <div class="boot-progress"><span></span></div>
+    <button id="skipBoot" class="boot-skip">Skip intro</button>
+  </div>
+
+  <main id="desktop" class="desktop hidden">
+    <div class="desktop-top">
+      <div class="brand-chip"><span class="brand-leaf">❧</span> SylvaOS</div>
+      <div class="top-right">
+        <span id="desktopDate"></span>
+        <button class="icon-button" data-open="notifications" aria-label="Notifications">♧<i id="notificationDot"></i></button>
+      </div>
+    </div>
+
+    <section id="desktopIcons" class="desktop-icons" aria-label="Desktop applications">
+      <button class="desktop-icon" data-open="files"><span class="app-glyph">📁</span><span>Files</span></button>
+      <button class="desktop-icon" data-open="editor"><span class="app-glyph">📝</span><span>Notes</span></button>
+      <button class="desktop-icon" data-open="calculator"><span class="app-glyph">🧮</span><span>Calculator</span></button>
+      <button class="desktop-icon" data-open="photos"><span class="app-glyph">🌄</span><span>Photos</span></button>
+      <button class="desktop-icon" data-open="media"><span class="app-glyph">🎵</span><span>Media</span></button>
+      <button class="desktop-icon" data-open="pdf"><span class="app-glyph">📕</span><span>PDF Reader</span></button>
+      <button class="desktop-icon" data-open="store"><span class="app-glyph">🪴</span><span>App Garden</span></button>
+      <button class="desktop-icon" data-open="settings"><span class="app-glyph">⚙️</span><span>Settings</span></button>
+    </section>
+
+    <section id="widgetStack" class="widget-stack">
+      <article class="forest-widget">
+        <div class="widget-kicker">A LITTLE FOREST MOMENT</div>
+        <div class="widget-quote" id="forestQuote">Take a breath. Let your ideas grow.</div>
+        <div class="widget-foot">🌿 Your desktop, your sanctuary</div>
+      </article>
+      <article class="mini-clock">
+        <div id="widgetTime">--:--</div><div id="widgetDate">Loading date…</div>
+      </article>
+    </section>
+
+    <div id="windows" class="windows-layer"></div>
+
+    <div id="notificationPanel" class="notification-panel hidden">
+      <div class="panel-heading"><strong>Forest notices</strong><button class="small-close" data-close-panel="notifications">×</button></div>
+      <div id="notificationList" class="notification-list"><p class="muted">All is peaceful in the forest.</p></div>
+      <button id="clearNotifications" class="soft-button">Clear notifications</button>
+    </div>
+
+    <div id="startMenu" class="start-menu hidden">
+      <div class="start-head"><div><strong>Good day, Explorer</strong><small>Welcome back to SylvaOS</small></div><span>🌱</span></div>
+      <input id="appSearch" class="search-box" placeholder="Search apps on this desktop…" autocomplete="off">
+      <div class="start-label">PINNED APPLICATIONS</div>
+      <div id="startApps" class="start-app-grid"></div>
+      <div class="start-bottom"><span>Enchanted Forest Edition</span><button id="powerButton" class="power-button" title="Power options">⏻</button></div>
+    </div>
+
+    <div id="powerMenu" class="power-menu hidden">
+      <button data-power="lock">🔒 Lock screen</button>
+      <button data-power="restart">↻ Restart SylvaOS</button>
+      <button data-power="shutdown">🌙 Shutdown</button>
+    </div>
+
+    <div id="desktopSwitcher" class="desktop-switcher hidden">
+      <div class="switcher-title">Your forest clearings</div>
+      <div id="desktopChoices" class="desktop-choices"></div>
+      <button id="addDesktop" class="soft-button">＋ New desktop</button>
+    </div>
+
+    <nav class="taskbar" aria-label="Taskbar">
+      <button id="startButton" class="taskbar-start" aria-label="Open Start">❧</button>
+      <div id="taskbarApps" class="taskbar-apps"></div>
+      <div class="taskbar-tray">
+        <button id="desktopSwitchButton" class="tray-button" title="Virtual desktops">▣</button>
+        <button id="trayNotifications" class="tray-button" title="Notifications">♧</button>
+        <button id="taskClock" class="task-clock" aria-label="Date and time"><strong>--:--</strong><small>---</small></button>
+      </div>
+    </nav>
+  </main>
+
+  <div id="lockScreen" class="lock-screen hidden">
+    <div class="lock-content"><div class="lock-mark">❧</div><h1>SylvaOS</h1><p id="lockTime">--:--</p><p id="lockDate"></p>
+      <div id="pinArea" class="pin-area hidden"><input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="Enter your local PIN"><button id="unlockButton" class="primary-button">Unlock</button><small id="pinMessage"></small></div>
+      <button id="unlockSimple" class="primary-button">Enter the forest</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script>
+(() => {
+  "use strict";
+  const BUILD = "2026-12-03.1";
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const apps = [
+    ["files","Files","📁"],["editor","Notes","📝"],["calculator","Calculator","🧮"],["photos","Photos","🌄"],
+    ["media","Media Player","🎵"],["pdf","PDF Reader","📕"],["settings","Settings","⚙️"],["store","App Garden","🪴"],
+    ["terminal","Terminal","⌘"],["monitor","System Monitor","🌿"],["calendar","Calendar","🗓️"],["notifications","Notifications","♧"]
+  ];
+  const state = {
+    windows:new Map(), z:20, active:null, desktop:0, desktops:["Forest Home","Quiet Grove"], files:[],
+    notifications:[], pin:null, theme:"auto", accent:"#4f9562", wallpaper:"forest", customWallpaper:null,
+    savedApps:[], notes:"", audioQueue:[], currentAudio:0, versionChecked:false, reloadPending:false
+  };
+  const storageKey="sylvaos.preferences.v1";
+  function loadPrefs(){
+    try{
+      const p=JSON.parse(localStorage.getItem(storageKey)||"{}");
+      Object.assign(state,{theme:p.theme||"auto",accent:p.accent||"#4f9562",wallpaper:p.wallpaper||"forest",customWallpaper:p.customWallpaper||null,pin:p.pin||null,savedApps:Array.isArray(p.savedApps)?p.savedApps:[],notes:p.notes||""});
+    }catch(e){console.warn("Preferences could not be read",e)}
+  }
+  function savePrefs(){
+    try{localStorage.setItem(storageKey,JSON.stringify({theme:state.theme,accent:state.accent,wallpaper:state.wallpaper,customWallpaper:state.customWallpaper,pin:state.pin,savedApps:state.savedApps,notes:state.notes}))}
+    catch(e){toast("Browser storage is full or unavailable. Export important work to a file.");}
+  }
+  function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2600)}
+  function notify(title,message){
+    state.notifications.unshift({title,message,time:new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})});
+    state.notifications=state.notifications.slice(0,30);renderNotifications();$("#notificationDot").style.display="block";
+  }
+  function renderNotifications(){
+    const list=$("#notificationList");
+    list.innerHTML=state.notifications.length?state.notifications.map(n=>`<div class="notification-item"><strong>${escapeHTML(n.title)}</strong><div>${escapeHTML(n.message)}</div><small>${n.time}</small></div>`).join(""):'<p class="muted">All is peaceful in the forest.</p>';
+  }
+  function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+  function updateClock(){
+    const d=new Date(),time=d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}),date=d.toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"});
+    $("#taskClock").innerHTML=`<strong>${time}</strong><small>${date}</small>`;
+    $("#widgetTime").textContent=time;$("#widgetDate").textContent=d.toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});
+    $("#desktopDate").textContent=d.toLocaleDateString([], {weekday:"long",month:"short",day:"numeric"});
+    $("#lockTime").textContent=time;$("#lockDate").textContent=d.toLocaleDateString([], {weekday:"long",month:"long",day:"numeric",year:"numeric"});
+  }
+  function applyTheme(){
+    const dark=state.theme==="dark"||(state.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+    document.body.classList.toggle("light-mode",!dark);
+    document.documentElement.style.setProperty("--leaf",state.accent);
+    const bg=state.customWallpaper || ({forest:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDkwMCI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE2M2UzMSIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMzNjc0NTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDJmMjUiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93Ij48c3RvcCBzdG9wLWNvbG9yPSIjZDVmNmE3IiBzdG9wLW9wYWNpdHk9Ii44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjdlOTliIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJoaWxsIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzOTdhNGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDJlMjEiLz48L2xpbmVhckdyYWRpZW50PgogPGZpbHRlciBpZD0iYmx1ciI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTgiLz48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI5MDAiIGZpbGw9InVybCgjc2t5KSIvPgo8Y2lyY2xlIGN4PSIxMDYwIiBjeT0iMjM1IiByPSIyNDAiIGZpbGw9InVybCgjZ2xvdykiLz4KPGcgb3BhY2l0eT0iLjQ1IiBmaWx0ZXI9InVybCgjYmx1cikiIGZpbGw9IiNiNWVhYTUiPjxjaXJjbGUgY3g9Ijg5MCIgY3k9IjI4MCIgcj0iODAiLz48Y2lyY2xlIGN4PSIxMjAwIiBjeT0iMzMwIiByPSIxMjAiLz48Y2lyY2xlIGN4PSI2MjAiIGN5PSIyNTAiIHI9IjgwIi8+PC9nPgo8cGF0aCBkPSJNMCA1NjAgUTI2MCA0MTAgNTIwIDU1MCBUMTA1MCA1MTAgVDE2MDAgNTQwIFY5MDAgSDBaIiBmaWxsPSIjMjg1YjNlIi8+CjxwYXRoIGQ9Ik0wIDY3MCBRMzMwIDUzMCA2NTAgNjYwIFQxMjUwIDYxMCBUMTYwMCA2NjAgVjkwMCBIMFoiIGZpbGw9InVybCgjaGlsbCkiLz4KPGcgZmlsbD0iIzBkMmEyMCI+CiA8cGF0aCBkPSJNNjAgMGg4MGwtMjAgMzkwaC00MnoiLz48cGF0aCBkPSJNMCAxNTBRMTAwIDIwIDIxMCAxNTBRMTUwIDY1IDc1IDIzNVEyMCAyNjAgMCAxNTBaIi8+CiA8cGF0aCBkPSJNMTMyMCAwaDEwMGwtMzUgNTAwaC01MHoiLz48cGF0aCBkPSJNMTIwMCAxNzBRMTMyMCAyMCAxNDUwIDE1MFExMzYwIDk1IDEyOTAgMjUwUTEyMjAgMjgwIDEyMDAgMTcwWiIvPgogPHBhdGggZD0iTTE1MTAgMGg3MGwtMTggNDMwaC00NHoiLz4KPC9nPgo8ZyBmaWxsPSIjMWM0YzMyIj4KIDxwYXRoIGQ9Ik0xODAgMTMwUTMwMCAtMTAgNDEwIDEzMFEzNDAgOTAgMzAwIDIxMFEyMzAgMjUwIDE4MCAxMzBaIi8+CiA8cGF0aCBkPSJNMTA4MCAxMDBRMTIwMCAtMjUgMTMyMCAxMTBRMTI0MCA3MCAxMjAwIDIzMFExMTIwIDI0MCAxMDgwIDEwMFoiLz4KIDxwYXRoIGQ9Ik0xNDAwIDMwMFExNTEwIDE1MCAxNjAwIDMwMFExNTMwIDI2MCAxNTAwIDQxMFExNDMwIDQyMCAxNDAwIDMwMFoiLz4KPC9nPgo8ZyBmaWxsPSIjNzhhZDY5IiBvcGFjaXR5PSIuOCI+CiA8cGF0aCBkPSJNNzAgNzYwcS03MC05MCAxMC0xNTBxLTEwIDg1IDU1IDExMHEtNjAgMC02NSA0MFoiLz48cGF0aCBkPSJNMTQ1MCA4MjBxLTIwLTEwMCA4MC0xMzBxLTQ1IDY1LTE1IDEzMHEtNDAtNDUtNjUgMFoiLz4KIDxwYXRoIGQ9Ik0zMjAgODUwcS0xMC0xMTAgOTAtMTQ1cS01MCA3NS0yNSAxNDBxLTQ1LTQwLTY1IDVaIi8+PHBhdGggZD0iTTEyNjAgODcwcS01LTExMCAxMDAtMTUwcS01NSA4MC0yMCAxNTBxLTUwLTQ1LTgwIDBaIi8+CjwvZz4KPCEtLSBnbG93aW5nIGZpcmVmbGllcyAtLT4KPGcgZmlsbD0iI2U1ZjhhNiI+PGNpcmNsZSBjeD0iNDgwIiBjeT0iMzgwIiByPSIzIi8+PGNpcmNsZSBjeD0iNTMwIiBjeT0iMzAwIiByPSIyIi8+PGNpcmNsZSBjeD0iNzYwIiBjeT0iNDQwIiByPSIzIi8+PGNpcmNsZSBjeD0iOTcwIiBjeT0iMzUwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTEzMCIgY3k9IjQ5MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjEzODAiIGN5PSI0MTAiIHI9IjIiLz48L2c+CjwhLS0gd29vZGxhbmQgZGVlciAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAxMCA2MTApIiBmaWxsPSIjYTliOTg3IiBzdHJva2U9IiMyNjNmMmIiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiA8cGF0aCBkPSJNMjAgMzBxNDAtMzUgMTA1LThsMzAgNDItMjUgMzVINDVMMTUgNzBaIi8+PHBhdGggZD0iTTExMCAzMGwyMi00OCAxOCAyLTEwIDU2WiIvPjxwYXRoIGQ9Ik0xMzctMTJxLTIwLTUwLTQ4LTU1cTI4IDQgNDIgMzJxLTUtMzYgMjAtNTVxLTE1IDMyIDAgNTVxMTQtMjQgMzYtMjdxLTIzIDE1LTI4IDQ5WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDdlMGI2IiBzdHJva2Utd2lkdGg9IjciLz4KIDxwYXRoIGQ9Ik00MiA4OGwtNSAxMDVoMTRsMTYtOTVNMTE4IDkxbDUgMTAyaDE0bC0yLTEwNSIgZmlsbD0iIzhlOWQ3MiIvPjxwYXRoIGQ9Ik0xNDcgMjhsMzUtMTggMTYgMTQtMzUgMThaIi8+CiA8Y2lyY2xlIGN4PSIxNDUiIGN5PSIyIiByPSI0IiBmaWxsPSIjMTcyZDIwIiBzdHJva2U9Im5vbmUiLz4KPC9nPgo8IS0tIGZveCBjdXJsZWQgaW4gZ3Jhc3MgLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU3MCA3MDApIj4KIDxlbGxpcHNlIGN4PSIwIiBjeT0iMzAiIHJ4PSI3NCIgcnk9IjM2IiBmaWxsPSIjYzc3YjQzIi8+PHBhdGggZD0iTS01OCAyNXEtODUtMTgtNjQtODBxMTctNDAgNTAtNHEtMzggNS0xNiAzOXEyMCAyNyA0OSAxM1oiIGZpbGw9IiNlNmE0NWUiLz4KIDxwYXRoIGQ9Ik0zMCAxMHEzMC01MCA2Ny0yMHEyMiAyMi04IDQ4bC0zOCAxNVoiIGZpbGw9IiNkOThiNGIiLz48cGF0aCBkPSJNNDUtOGwxMC0zOCAyNSAyMiAyMS0xNSA0IDQzLTMwIDE3WiIgZmlsbD0iI2NmNzc0MSIvPgogPHBhdGggZD0iTTYzIDNsMTAtMjAgMTMgMTUtOSAxM1oiIGZpbGw9IiNmZmYwZDYiLz48Y2lyY2xlIGN4PSI3OCIgY3k9Ii0xIiByPSIzIiBmaWxsPSIjMWMyYzIwIi8+CjwvZz4KPCEtLSBmb3JlZ3JvdW5kIGZlcm5zIC0tPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4M2I3N2EiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KIDxwYXRoIGQ9Ik05MCA5MDBRMTQwIDc3MCAxMTAgNjcwTTExMCA3ODBxLTc1LTU1LTg1LTEyME0xMTIgODE1cTcwLTgwIDEzMC03NU0xNTAwIDkwMHEtNTUtMTIwLTM1LTIzME0xNDYwIDc4MHEtODUtMzAtMTEwLTEwME0xNDcwIDgyNXE2NS03NSAxMjAtNzUiLz4KPC9nPgo8ZyBmaWxsPSIjNmNhMzZiIj4KIDxlbGxpcHNlIGN4PSI1NSIgY3k9IjY3MCIgcng9IjQyIiByeT0iMTciIHRyYW5zZm9ybT0icm90YXRlKDI4IDU1IDY3MCkiLz48ZWxsaXBzZSBjeD0iMjM2IiBjeT0iNzQwIiByeD0iNDMiIHJ5PSIxNyIgdHJhbnNmb3JtPSJyb3RhdGUoLTIyIDIzNiA3NDApIi8+CiA8ZWxsaXBzZSBjeD0iMTM1MCIgY3k9IjY3NSIgcng9IjQ1IiByeT0iMTciIHRyYW5zZm9ybT0icm90YXRlKDI1IDEzNTAgNjc1KSIvPjxlbGxpcHNlIGN4PSIxNTYwIiBjeT0iNzUwIiByeD0iNDQiIHJ5PSIxNyIgdHJhbnNmb3JtPSJyb3RhdGUoLTI1IDE1NjAgNzUwKSIvPgo8L2c+Cjwvc3ZnPg==",grove:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDkwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2I4ZDhiNiIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjNzE5ZDc4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjM0ZTM4Ii8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9Im0iPjxzdG9wIHN0b3AtY29sb3I9IiNmM2ZmZTMiIHN0b3Atb3BhY2l0eT0iLjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmM2ZmZTMiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjgwMCIgY3k9IjI4MCIgcj0iMzAwIiBmaWxsPSJ1cmwoI20pIi8+PHBhdGggZD0iTTAgNTkwUTMwMCA0MzAgNjUwIDU5MFQxMzAwIDU2MFQxNjAwIDU5MFY5MDBIMFoiIGZpbGw9IiM0MTZlNGEiLz48cGF0aCBkPSJNMCA3MzBRNDAwIDU3MCA4MDAgNzIwVDE2MDAgNzAwVjkwMEgwWiIgZmlsbD0iIzFkNDkzMyIvPjxnIGZpbGw9IiMyODUyMzgiPjxwYXRoIGQ9Ik04MCAwaDk1bC0yNSA2NTBIOTVaIi8+PHBhdGggZD0iTTAgMTgwUTEwMCAzMCAyNTAgMTcwUTEzMCAxMDAgMTAwIDMwMFEyMCAzMTAgMCAxODBaIi8+PHBhdGggZD0iTTEzOTAgMGgxMDBsLTMwIDY2MGgtNTVaIi8+PHBhdGggZD0iTTEyODAgMTcwUTE0MjAgMTAgMTYwMCAxNjBRMTQ2MCAxMDAgMTQ0MCAzMjBRMTMzMCAzMDAgMTI4MCAxNzBaIi8+PC9nPjxnIGZpbGw9IiM4Y2I5ODQiIG9wYWNpdHk9Ii44Ij48Y2lyY2xlIGN4PSI0NDAiIGN5PSIzNjAiIHI9IjgiLz48Y2lyY2xlIGN4PSIxMTIwIiBjeT0iNDQwIiByPSI3Ii8+PGNpcmNsZSBjeD0iNzQwIiBjeT0iNTAwIiByPSI2Ii8+PC9nPjxnIGZpbGw9IiNkM2U3YmQiPjxwYXRoIGQ9Ik02NTAgNzYwcS0zNS02NSAyMC0xMDBxLTUgNTUgMzUgNzVxLTQ1LTUtNTUgMjVaIi8+PHBhdGggZD0iTTk4MCA4MDBxLTEwLTcwIDYwLTkwcS0zMCA1MC0xMCA5MHEtMzAtMjUtNTAgMFoiLz48L2c+PC9zdmc+",night:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDkwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJuIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzEwMWYzNSIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiMxZDQ5M2UiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNzFiMTciLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0ibW9vbiI+PHN0b3Agc3RvcC1jb2xvcj0iI2U5ZjdjOCIgc3RvcC1vcGFjaXR5PSIuNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U5ZjdjOCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE2MDAiIGhlaWdodD0iOTAwIiBmaWxsPSJ1cmwoI24pIi8+PGNpcmNsZSBjeD0iMTExMCIgY3k9IjIxMCIgcj0iMjIwIiBmaWxsPSJ1cmwoI21vb24pIi8+PGNpcmNsZSBjeD0iMTExMCIgY3k9IjIxMCIgcj0iNjIiIGZpbGw9IiNlNWYwY2UiLz48cGF0aCBkPSJNMCA1NzBRMzAwIDQwMCA2MDAgNTcwVDEyMDAgNTYwVDE2MDAgNTgwVjkwMEgwWiIgZmlsbD0iIzE2M2QzMSIvPjxwYXRoIGQ9Ik0wIDcwMFEzNjAgNTUwIDcwMCA3MDBUMTYwMCA2ODBWOTAwSDBaIiBmaWxsPSIjMDkyNzFlIi8+PGcgZmlsbD0iIzA3MWMxNyI+PHBhdGggZD0iTTgwIDBoOTBsLTIwIDcwMGgtNTVaIi8+PHBhdGggZD0iTTAgMTUwUTEwMCAxMCAyNTAgMTQwUTEyMCAxMDAgOTAgMjgwUTIwIDI4MCAwIDE1MFoiLz48cGF0aCBkPSJNMTM5MCAwaDEwMGwtMzUgNzAwaC01NVoiLz48cGF0aCBkPSJNMTI2MCAxNzBRMTQwMCAxMCAxNjAwIDE1MFExNDYwIDEwMCAxNDQwIDMyMFExMzIwIDMwMCAxMjYwIDE3MFoiLz48L2c+PGcgZmlsbD0iI2Q2ZjBhZCI+PGNpcmNsZSBjeD0iNDMwIiBjeT0iMzkwIiByPSIzIi8+PGNpcmNsZSBjeD0iNjAwIiBjeT0iMjgwIiByPSIyIi8+PGNpcmNsZSBjeD0iODQwIiBjeT0iNDQwIiByPSIzIi8+PGNpcmNsZSBjeD0iMTMwMCIgY3k9IjQ4MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjEwNDAiIGN5PSI1NzAiIHI9IjMiLz48L2c+PC9zdmc+"}[state.wallpaper] || "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDkwMCI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE2M2UzMSIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMzNjc0NTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDJmMjUiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93Ij48c3RvcCBzdG9wLWNvbG9yPSIjZDVmNmE3IiBzdG9wLW9wYWNpdHk9Ii44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjdlOTliIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJoaWxsIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzOTdhNGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDJlMjEiLz48L2xpbmVhckdyYWRpZW50PgogPGZpbHRlciBpZD0iYmx1ciI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTgiLz48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI5MDAiIGZpbGw9InVybCgjc2t5KSIvPgo8Y2lyY2xlIGN4PSIxMDYwIiBjeT0iMjM1IiByPSIyNDAiIGZpbGw9InVybCgjZ2xvdykiLz4KPGcgb3BhY2l0eT0iLjQ1IiBmaWx0ZXI9InVybCgjYmx1cikiIGZpbGw9IiNiNWVhYTUiPjxjaXJjbGUgY3g9Ijg5MCIgY3k9IjI4MCIgcj0iODAiLz48Y2lyY2xlIGN4PSIxMjAwIiBjeT0iMzMwIiByPSIxMjAiLz48Y2lyY2xlIGN4PSI2MjAiIGN5PSIyNTAiIHI9IjgwIi8+PC9nPgo8cGF0aCBkPSJNMCA1NjAgUTI2MCA0MTAgNTIwIDU1MCBUMTA1MCA1MTAgVDE2MDAgNTQwIFY5MDAgSDBaIiBmaWxsPSIjMjg1YjNlIi8+CjxwYXRoIGQ9Ik0wIDY3MCBRMzMwIDUzMCA2NTAgNjYwIFQxMjUwIDYxMCBUMTYwMCA2NjAgVjkwMCBIMFoiIGZpbGw9InVybCgjaGlsbCkiLz4KPGcgZmlsbD0iIzBkMmEyMCI+CiA8cGF0aCBkPSJNNjAgMGg4MGwtMjAgMzkwaC00MnoiLz48cGF0aCBkPSJNMCAxNTBRMTAwIDIwIDIxMCAxNTBRMTUwIDY1IDc1IDIzNVEyMCAyNjAgMCAxNTBaIi8+CiA8cGF0aCBkPSJNMTMyMCAwaDEwMGwtMzUgNTAwaC01MHoiLz48cGF0aCBkPSJNMTIwMCAxNzBRMTMyMCAyMCAxNDUwIDE1MFExMzYwIDk1IDEyOTAgMjUwUTEyMjAgMjgwIDEyMDAgMTcwWiIvPgogPHBhdGggZD0iTTE1MTAgMGg3MGwtMTggNDMwaC00NHoiLz4KPC9nPgo8ZyBmaWxsPSIjMWM0YzMyIj4KIDxwYXRoIGQ9Ik0xODAgMTMwUTMwMCAtMTAgNDEwIDEzMFEzNDAgOTAgMzAwIDIxMFEyMzAgMjUwIDE4MCAxMzBaIi8+CiA8cGF0aCBkPSJNMTA4MCAxMDBRMTIwMCAtMjUgMTMyMCAxMTBRMTI0MCA3MCAxMjAwIDIzMFExMTIwIDI0MCAxMDgwIDEwMFoiLz4KIDxwYXRoIGQ9Ik0xNDAwIDMwMFExNTEwIDE1MCAxNjAwIDMwMFExNTMwIDI2MCAxNTAwIDQxMFExNDMwIDQyMCAxNDAwIDMwMFoiLz4KPC9nPgo8ZyBmaWxsPSIjNzhhZDY5IiBvcGFjaXR5PSIuOCI+CiA8cGF0aCBkPSJNNzAgNzYwcS03MC05MCAxMC0xNTBxLTEwIDg1IDU1IDExMHEtNjAgMC02NSA0MFoiLz48cGF0aCBkPSJNMTQ1MCA4MjBxLTIwLTEwMCA4MC0xMzBxLTQ1IDY1LTE1IDEzMHEtNDAtNDUtNjUgMFoiLz4KIDxwYXRoIGQ9Ik0zMjAgODUwcS0xMC0xMTAgOTAtMTQ1cS01MCA3NS0yNSAxNDBxLTQ1LTQwLTY1IDVaIi8+PHBhdGggZD0iTTEyNjAgODcwcS01LTExMCAxMDAtMTUwcS01NSA4MC0yMCAxNTBxLTUwLTQ1LTgwIDBaIi8+CjwvZz4KPCEtLSBnbG93aW5nIGZpcmVmbGllcyAtLT4KPGcgZmlsbD0iI2U1ZjhhNiI+PGNpcmNsZSBjeD0iNDgwIiBjeT0iMzgwIiByPSIzIi8+PGNpcmNsZSBjeD0iNTMwIiBjeT0iMzAwIiByPSIyIi8+PGNpcmNsZSBjeD0iNzYwIiBjeT0iNDQwIiByPSIzIi8+PGNpcmNsZSBjeD0iOTcwIiBjeT0iMzUwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTEzMCIgY3k9IjQ5MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjEzODAiIGN5PSI0MTAiIHI9IjIiLz48L2c+CjwhLS0gd29vZGxhbmQgZGVlciAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAxMCA2MTApIiBmaWxsPSIjYTliOTg3IiBzdHJva2U9IiMyNjNmMmIiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiA8cGF0aCBkPSJNMjAgMzBxNDAtMzUgMTA1LThsMzAgNDItMjUgMzVINDVMMTUgNzBaIi8+PHBhdGggZD0iTTExMCAzMGwyMi00OCAxOCAyLTEwIDU2WiIvPjxwYXRoIGQ9Ik0xMzctMTJxLTIwLTUwLTQ4LTU1cTI4IDQgNDIgMzJxLTUtMzYgMjAtNTVxLTE1IDMyIDAgNTVxMTQtMjQgMzYtMjdxLTIzIDE1LTI4IDQ5WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDdlMGI2IiBzdHJva2Utd2lkdGg9IjciLz4KIDxwYXRoIGQ9Ik00MiA4OGwtNSAxMDVoMTRsMTYtOTVNMTE4IDkxbDUgMTAyaDE0bC0yLTEwNSIgZmlsbD0iIzhlOWQ3MiIvPjxwYXRoIGQ9Ik0xNDcgMjhsMzUtMTggMTYgMTQtMzUgMThaIi8+CiA8Y2lyY2xlIGN4PSIxNDUiIGN5PSIyIiByPSI0IiBmaWxsPSIjMTcyZDIwIiBzdHJva2U9Im5vbmUiLz4KPC9nPgo8IS0tIGZveCBjdXJsZWQgaW4gZ3Jhc3MgLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU3MCA3MDApIj4KIDxlbGxpcHNlIGN4PSIwIiBjeT0iMzAiIHJ4PSI3NCIgcnk9IjM2IiBmaWxsPSIjYzc3YjQzIi8+PHBhdGggZD0iTS01OCAyNXEtODUtMTgtNjQtODBxMTctNDAgNTAtNHEtMzggNS0xNiAzOXEyMCAyNyA0OSAxM1oiIGZpbGw9IiNlNmE0NWUiLz4KIDxwYXRoIGQ9Ik0zMCAxMHEzMC01MCA2Ny0yMHEyMiAyMi04IDQ4bC0zOCAxNVoiIGZpbGw9IiNkOThiNGIiLz48cGF0aCBkPSJNNDUtOGwxMC0zOCAyNSAyMiAyMS0xNSA0IDQzLTMwIDE3WiIgZmlsbD0iI2NmNzc0MSIvPgogPHBhdGggZD0iTTYzIDNsMTAtMjAgMTMgMTUtOSAxM1oiIGZpbGw9IiNmZmYwZDYiLz48Y2lyY2xlIGN4PSI3OCIgY3k9Ii0xIiByPSIzIiBmaWxsPSIjMWMyYzIwIi8+CjwvZz4KPCEtLSBmb3JlZ3JvdW5kIGZlcm5zIC0tPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4M2I3N2EiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KIDxwYXRoIGQ9Ik05MCA5MDBRMTQwIDc3MCAxMTAgNjcwTTExMCA3ODBxLTc1LTU1LTg1LTEyME0xMTIgODE1cTcwLTgwIDEzMC03NU0xNTAwIDkwMHEtNTUtMTIwLTM1LTIzME0xNDYwIDc4MHEtODUtMzAtMTEwLTEwME0xNDcwIDgyNXE2NS03NSAxMjAtNzUiLz4KPC9nPgo8ZyBmaWxsPSIjNmNhMzZiIj4KIDxlbGxpcHNlIGN4PSI1NSIgY3k9IjY3MCIgcng9IjQyIiByeT0iMTciIHRyYW5zZm9ybT0icm90YXRlKDI4IDU1IDY3MCkiLz48ZWxsaXBzZSBjeD0iMjM2IiBjeT0iNzQwIiByeD0iNDMiIHJ5PSIxNyIgdHJhbnNmb3JtPSJyb3RhdGUoLTIyIDIzNiA3NDApIi8+CiA8ZWxsaXBzZSBjeD0iMTM1MCIgY3k9IjY3NSIgcng9IjQ1IiByeT0iMTciIHRyYW5zZm9ybT0icm90YXRlKDI1IDEzNTAgNjc1KSIvPjxlbGxpcHNlIGN4PSIxNTYwIiBjeT0iNzUwIiByeD0iNDQiIHJ5PSIxNyIgdHJhbnNmb3JtPSJyb3RhdGUoLTI1IDE1NjAgNzUwKSIvPgo8L2c+Cjwvc3ZnPg==");
+    $(".desktop").style.backgroundImage=`linear-gradient(180deg,rgba(7,35,23,.08),rgba(5,30,20,.32)),url("${bg}")`;
+  }
+  function appById(id){return apps.find(a=>a[0]===id)||state.savedApps.find(a=>a.id===id)}
+  function renderStart(){
+    const items=[...apps,...state.savedApps.map(a=>[a.id,a.name,"🌐"])];
+    $("#startApps").innerHTML=items.map(a=>`<button class="start-app" data-open="${a[0]}" data-appname="${escapeHTML(a[1].toLowerCase())}"><span>${a[2]}</span><span>${escapeHTML(a[1])}</span></button>`).join("");
+  }
+  function renderTaskbar(){
+    $("#taskbarApps").innerHTML=[...state.windows.entries()].filter(([id,w])=>w.desktop===state.desktop).map(([id,w])=>`<button class="taskbar-app ${state.active===id&&!w.minimized?"active":""}" data-task-app="${id}" title="${escapeHTML(w.title)}">${w.icon}</button>`).join("");
+  }
+  function openApp(id){
+    if(id==="notifications"){togglePanel("notifications");return}
+    let existing=state.windows.get(id);
+    if(existing){existing.minimized=false;existing.el.style.display="flex";focusWindow(id);renderTaskbar();return}
+    const app=appById(id);if(!app){toast("That application is not available.");return}
+    const isCustom=!Array.isArray(app);
+    const [appId,title,icon]=isCustom?[app.id,app.name,"🌐"]:app;
+    const win=document.createElement("section");win.className="app-window";win.dataset.app=id;win.style.zIndex=++state.z;
+    win.innerHTML=`<header class="window-titlebar"><div class="window-title"><span>${icon}</span>${escapeHTML(title)}</div><div class="window-controls"><button data-min title="Minimize">—</button><button data-max title="Maximize">□</button><button data-close title="Close">×</button></div></header><div class="window-body">${appContent(id)}</div>`;
+    $("#windows").append(win);
+    const record={el:win,title,icon,desktop:state.desktop,minimized:false};state.windows.set(id,record);
+    win.addEventListener("pointerdown",()=>focusWindow(id));
+    wireWindow(win,id);wireApp(win,id);focusWindow(id);renderTaskbar();
+  }
+  function focusWindow(id){
+    const w=state.windows.get(id);if(!w)return;
+    state.active=id;w.el.style.zIndex=++state.z;
+    $$(".app-window").forEach(el=>el.classList.toggle("active-window",el===w.el));renderTaskbar();
+  }
+  function closeWindow(id){const w=state.windows.get(id);if(!w)return;w.el.remove();state.windows.delete(id);if(state.active===id)state.active=null;renderTaskbar()}
+  function wireWindow(win,id){
+    $("[data-close]",win).onclick=()=>closeWindow(id);
+    $("[data-min]",win).onclick=()=>{const w=state.windows.get(id);w.minimized=true;win.style.display="none";if(state.active===id)state.active=null;renderTaskbar()};
+    $("[data-max]",win).onclick=()=>{win.classList.toggle("maximized");focusWindow(id)};
+    const bar=$(".window-titlebar",win);let drag=null;
+    bar.addEventListener("pointerdown",e=>{
+      if(e.target.closest("button")||win.classList.contains("maximized"))return;
+      const r=win.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};bar.setPointerCapture(e.pointerId);
+    });
+    bar.addEventListener("pointermove",e=>{if(!drag)return;win.style.left=`${Math.max(0,Math.min(innerWidth-win.offsetWidth,e.clientX-drag.x))}px`;win.style.top=`${Math.max(45,Math.min(innerHeight-100,e.clientY-drag.y))}px`;win.style.transform="none"});
+    bar.addEventListener("pointerup",e=>{
+      if(!drag)return;drag=null;
+      if(e.clientY<16){win.classList.add("maximized");}
+      else if(e.clientX<18){win.classList.remove("maximized");win.style.left="0";win.style.top="70px";win.style.width="49vw";win.style.height="calc(100dvh - 155px)";win.style.transform="none"}
+      else if(e.clientX>innerWidth-18){win.classList.remove("maximized");win.style.left="51vw";win.style.top="70px";win.style.width="49vw";win.style.height="calc(100dvh - 155px)";win.style.transform="none"}
+    });
+  }
+  function appContent(id){
+    switch(id){
+      case "files":return `<h2>Forest Files</h2><div class="app-toolbar"><label class="file-button">＋ Open files<input id="filePicker" type="file" multiple hidden></label><label class="file-button">Open folder<input id="folderPicker" type="file" webkitdirectory multiple hidden></label><button id="newTextFile">＋ New text file</button></div><div id="fileDrop" class="file-drop">Drop files here to open them. Files stay on your device unless you choose to save or export.</div><div id="fileList" class="file-list"><p class="muted">Choose files or drop them into this window.</p></div>`;
+      case "editor":return `<h2>Nova Notes</h2><div class="app-toolbar"><button id="newNote">New</button><button id="saveNote">Save as .txt</button><button id="downloadNote">Download</button><span class="muted" id="noteStatus">Local draft</span></div><input id="noteName" value="My forest notes.txt" style="width:100%;margin-bottom:9px"><textarea id="noteText" spellcheck="true" placeholder="Let your ideas grow…"></textarea>`;
+      case "calculator":return `<h2>Fern Calculator</h2><div class="calc"><input id="calcDisplay" class="calc-display" value="0" readonly><div class="calc-grid">${["C","⌫","%","÷","7","8","9","×","4","5","6","−","1","2","3","+","±","0",".","="].map(x=>`<button class="${["÷","×","−","+","="].includes(x)?"operator ":""}${x==="="?"equals":""}" data-calc="${x}">${x}</button>`).join("")}</div></div>`;
+      case "photos":return `<h2>Wildflower Photos</h2><div class="app-toolbar"><label class="file-button">Choose image<input id="imagePicker" type="file" accept="image/*" hidden></label><button id="zoomIn">＋ Zoom</button><button id="zoomOut">− Zoom</button><button id="rotateImage">↻ Rotate</button><button id="resetImage">Reset</button></div><div class="photo-stage" id="photoStage"><p class="muted">Choose an image from your device to view it here.</p></div>`;
+      case "media":return `<h2>Nova Media</h2><div class="app-toolbar"><label class="file-button">Add audio/video<input id="mediaPicker" type="file" accept="audio/*,video/*" multiple hidden></label><button id="prevTrack">◀ Previous</button><button id="nextTrack">Next ▶</button></div><div class="media-stage" id="mediaStage"><div class="media-icon">🎶</div><p>Choose local audio or video files to begin.</p></div><div id="playlist" class="file-list"></div>`;
+      case "pdf":return `<h2>Fern PDF Reader</h2><div class="app-toolbar"><label class="file-button">Open PDF<input id="pdfPicker" type="file" accept="application/pdf,.pdf" hidden></label><span class="muted">PDFs open in your browser's built-in viewer.</span></div><div id="pdfStage" class="file-drop">Select a PDF file to display it here.</div>`;
+      case "settings":return `<h2>Forest Settings</h2><h3>Appearance</h3><div class="setting-row"><div><label>Theme</label><small>Follow your device or choose a mode</small></div><select id="themeSelect"><option value="auto">Automatic</option><option value="dark">Dark forest</option><option value="light">Misty morning</option></select></div><div class="setting-row"><div><label>Accent color</label><small>Choose your forest highlight</small></div><input id="accentPicker" type="color"></div><div class="setting-row"><div><label>Wallpaper</label><small>Choose a built-in scene</small></div><select id="wallpaperSelect"><option value="forest">Enchanted forest</option><option value="grove">Misty grove</option><option value="night">Moonlit forest</option></select></div><div class="setting-row"><div><label>Custom wallpaper</label><small>Use an image from your device</small></div><label class="file-button">Choose<input id="wallpaperPicker" type="file" accept="image/*" hidden></label></div><h3>Local privacy</h3><div class="setting-row"><div><label>Set / change local PIN</label><small>Convenience lock only; not device-grade security</small></div><button id="setPin" class="soft-button">Set PIN</button></div><div class="setting-row"><div><label>Clear SylvaOS preferences</label><small>Reset settings stored in this browser</small></div><button id="resetPrefs" class="soft-button">Reset</button></div><p class="muted">Your settings are stored in this browser on this device. Clearing browser data may erase them.</p>`;
+      case "store":return `<h2>App Garden</h2><p class="muted">Add web apps and browser games hosted on GitHub Pages or other sites you trust.</p><div class="app-toolbar"><input id="webAppName" placeholder="App name"><input id="webAppUrl" placeholder="https://username.github.io/game/"><button id="addWebApp" class="primary-button">Add app</button></div><div id="storeList"></div><p class="muted">External apps open in a SylvaOS window when the website permits embedding. Some sites block embedding; use the Open link option instead.</p>`;
+      case "terminal":return `<h2>Grove Terminal</h2><p class="muted">A safe SylvaOS command simulator. It does not execute system commands.</p><div id="terminalOutput" style="background:#102b20;color:#d8f3d8;padding:14px;border-radius:10px;min-height:190px;font:12px/1.7 monospace">SylvaOS Grove Terminal v1.0<br>Type <b>help</b> to see available commands.<br></div><form id="terminalForm" class="app-toolbar" style="margin-top:10px"><input id="terminalInput" placeholder="Enter a SylvaOS command…" style="flex:1"><button class="primary-button">Run</button></form>`;
+      case "monitor":return `<h2>Forest Monitor</h2><p class="muted">Browser-visible activity only. This is not a hardware diagnostic tool.</p><div class="app-card"><span class="app-emoji">🪟</span><div><strong>Open windows</strong><small id="monitorWindows">0</small></div></div><div class="app-card"><span class="app-emoji">🧠</span><div><strong>Browser memory estimate</strong><small id="monitorMemory">Not exposed by this browser</small></div></div><div class="app-card"><span class="app-emoji">💾</span><div><strong>Local storage estimate</strong><small id="monitorStorage">Checking…</small></div></div><div class="app-card"><span class="app-emoji">🌐</span><div><strong>Connection</strong><small id="monitorNetwork">Checking…</small></div></div><button id="refreshMonitor" class="soft-button">Refresh information</button>`;
+      case "calendar":return `<h2>Forest Calendar</h2><div class="app-card"><span class="app-emoji">🗓️</span><div><strong id="calendarToday"></strong><small>Your device's local date</small></div></div><p class="muted">Calendar events are not synced. This lightweight view uses your device's date.</p>`;
+      default:
+        const custom=state.savedApps.find(a=>a.id===id);
+        if(custom)return `<h2>${escapeHTML(custom.name)}</h2><div class="app-toolbar"><button id="openExternal">Open in new tab ↗</button></div><iframe class="game-frame" id="webAppFrame" title="${escapeHTML(custom.name)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-forms allow-same-origin allow-popups"></iframe><p class="muted">If the site does not load, it may prohibit embedding. Use Open in new tab.</p>`;
+        return `<h2>${escapeHTML(id)}</h2><p class="muted">Application unavailable.</p>`;
+    }
+  }
+  function wireApp(win,id){
+    const q=s=>$(s,win), body=$(".window-body",win);
+    if(id==="files"){
+      const addFiles=list=>{for(const f of list){state.files.push(f); }renderFiles(body)};
+      const picker=q("#filePicker"),folder=q("#folderPicker"),drop=q("#fileDrop");
+      picker.onchange=()=>addFiles(picker.files);folder.onchange=()=>addFiles(folder.files);
+      drop.ondragover=e=>{e.preventDefault();drop.style.background="#e3f1e2"};drop.ondragleave=()=>drop.style.background="";
+      drop.ondrop=e=>{e.preventDefault();drop.style.background="";addFiles(e.dataTransfer.files)};
+      q("#newTextFile").onclick=()=>{openApp("editor");toast("Create your text in Nova Notes, then save it as a file.")};
+    }
+    if(id==="editor"){
+      const text=q("#noteText"),name=q("#noteName");text.value=state.notes;
+      text.oninput=()=>{state.notes=text.value;savePrefs();q("#noteStatus").textContent="Saved locally"};
+      const download=()=>downloadText(name.value||"notes.txt",text.value);
+      q("#saveNote").onclick=download;q("#downloadNote").onclick=download;
+      q("#newNote").onclick=()=>{if(text.value&&!confirm("Start a new note? Export your current note first if you need it."))return;text.value="";state.notes="";name.value="Untitled.txt";savePrefs()};
+    }
+    if(id==="calculator"){
+      let expr="0";const display=q("#calcDisplay");
+      const update=()=>display.value=expr;
+      $$(".calc-grid button",win).forEach(b=>b.onclick=()=>{
+        const v=b.dataset.calc;
+        if(v==="C")expr="0";
+        else if(v==="⌫")expr=expr.length>1?expr.slice(0,-1):"0";
+        else if(v==="±")expr=expr.startsWith("-")?expr.slice(1):"-"+expr;
+        else if(v==="="){try{const safe=expr.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");if(!/^[0-9+\-*/().% ]+$/.test(safe))throw Error();const result=Function('"use strict";return ('+safe+')')();if(!Number.isFinite(result))throw Error();expr=String(Number(result.toFixed(9)))}catch{expr="Error"}}
+        else expr=expr==="0"||expr==="Error"?v:expr+v;
+        update();
+      });
+    }
+    if(id==="photos"){
+      let src=null,scale=1,rotation=0;const stage=q("#photoStage");
+      const paint=()=>{const img=$("img",stage);if(img)img.style.transform=`scale(${scale}) rotate(${rotation}deg)`};
+      q("#imagePicker").onchange=e=>{const f=e.target.files[0];if(!f)return;if(src)URL.revokeObjectURL(src);src=URL.createObjectURL(f);stage.innerHTML=`<img alt="Selected image" src="${src}">`;scale=1;rotation=0};
+      q("#zoomIn").onclick=()=>{scale=Math.min(4,scale+.2);paint()};q("#zoomOut").onclick=()=>{scale=Math.max(.2,scale-.2);paint()};q("#rotateImage").onclick=()=>{rotation+=90;paint()};q("#resetImage").onclick=()=>{scale=1;rotation=0;paint()};
+    }
+    if(id==="media"){
+      const picker=q("#mediaPicker"),stage=q("#mediaStage"),list=q("#playlist");
+      picker.onchange=()=>{for(const f of picker.files)state.audioQueue.push(f);renderPlaylist();playTrack(state.audioQueue.length-picker.files.length)};
+      function renderPlaylist(){list.innerHTML=state.audioQueue.map((f,i)=>`<button class="file-tile" data-track="${i}"><span>${f.type.startsWith("video")?"🎬":"🎵"}</span>${escapeHTML(f.name)}</button>`).join("");$$("[data-track]",list).forEach(b=>b.onclick=()=>playTrack(Number(b.dataset.track)))}
+      function playTrack(i){if(i<0||i>=state.audioQueue.length)return;state.currentAudio=i;const f=state.audioQueue[i],url=URL.createObjectURL(f);stage.innerHTML=f.type.startsWith("video")?`<video controls autoplay src="${url}"></video><p>${escapeHTML(f.name)}</p>`:`<div class="media-icon">🎵</div><p>${escapeHTML(f.name)}</p><audio controls autoplay src="${url}" style="width:100%"></audio>`}
+      q("#prevTrack").onclick=()=>playTrack(state.currentAudio-1);q("#nextTrack").onclick=()=>playTrack(state.currentAudio+1);
+    }
+    if(id==="pdf"){
+      q("#pdfPicker").onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);q("#pdfStage").innerHTML="";const frame=document.createElement("iframe");frame.src=url;frame.title="Local PDF";frame.style.cssText="width:100%;height:450px;border:0;border-radius:10px";q("#pdfStage").append(frame)};
+    }
+    if(id==="settings"){
+      q("#themeSelect").value=state.theme;q("#accentPicker").value=state.accent;q("#wallpaperSelect").value=state.wallpaper;
+      q("#themeSelect").onchange=e=>{state.theme=e.target.value;savePrefs();applyTheme()};
+      q("#accentPicker").oninput=e=>{state.accent=e.target.value;savePrefs();applyTheme()};
+      q("#wallpaperSelect").onchange=e=>{state.wallpaper=e.target.value;state.customWallpaper=null;const bg={forest:"./assets/forest.svg",grove:"./assets/grove.svg",night:"./assets/night.svg"}[state.wallpaper];$(".desktop").style.backgroundImage=`linear-gradient(180deg,rgba(7,35,23,.08),rgba(5,30,20,.32)),url("${bg}")`;savePrefs()};
+      q("#wallpaperPicker").onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{state.customWallpaper=reader.result;savePrefs();applyTheme()};reader.readAsDataURL(f)};
+      q("#setPin").onclick=()=>{const p=prompt("Choose a local convenience PIN (4–12 digits). Leave blank to remove it.");if(p===null)return;if(p&&!/^\d{4,12}$/.test(p)){toast("PIN must contain 4–12 digits.");return}state.pin=p||null;savePrefs();toast(p?"Local PIN enabled.":"Local PIN removed.")};
+      q("#resetPrefs").onclick=()=>{if(confirm("Reset SylvaOS preferences in this browser?")){localStorage.removeItem(storageKey);location.reload()}};
+    }
+    if(id==="store"){
+      renderStore(body);
+      q("#addWebApp").onclick=()=>{const name=q("#webAppName").value.trim(),url=q("#webAppUrl").value.trim();try{const u=new URL(url);if(!["https:","http:"].includes(u.protocol))throw Error();if(!name)throw Error();state.savedApps.push({id:"web"+Date.now(),name,url:u.href});savePrefs();renderStart();renderStore(body);q("#webAppName").value="";q("#webAppUrl").value="";toast("Added to App Garden.")}catch{toast("Enter an app name and a valid http(s) URL.")}};
+      q("#storeList").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(b){state.savedApps=state.savedApps.filter(a=>a.id!==b.dataset.remove);savePrefs();renderStart();renderStore(body)}});
+    }
+    if(id==="terminal"){
+      const out=q("#terminalOutput"),form=q("#terminalForm"),input=q("#terminalInput");
+      form.onsubmit=e=>{e.preventDefault();const cmd=input.value.trim(),parts=cmd.split(/\s+/),name=parts[0]?.toLowerCase();let result="";
+        if(name==="help")result="help — show commands<br>date — show local date<br>time — show local time<br>apps — list SylvaOS apps<br>clear — clear this terminal<br>about — show system information<br>open [app] — open a SylvaOS app";
+        else if(name==="date")result=new Date().toLocaleDateString();
+        else if(name==="time")result=new Date().toLocaleTimeString();
+        else if(name==="apps")result=apps.map(a=>a[1]).join(" · ");
+        else if(name==="about")result="SylvaOS Enchanted Forest Edition · Build "+BUILD+"<br>Browser-based desktop environment.";
+        else if(name==="clear"){out.innerHTML="";input.value="";return}
+        else if(name==="open"){const target=apps.find(a=>a[0]===parts[1]||a[1].toLowerCase()===parts.slice(1).join(" ").toLowerCase());if(target){openApp(target[0]);result="Opening "+target[1]}else result="App not found. Try: apps"}
+        else result="Unknown command. Type help.";
+        out.innerHTML+=`<br><span style="color:#a9d9ad">› ${escapeHTML(cmd)}</span><br>${result}<br>`;out.scrollTop=out.scrollHeight;input.value="";
+      };
+    }
+    if(id==="monitor"){refreshMonitor(q)}
+    if(id==="calendar")q("#calendarToday").textContent=new Date().toLocaleDateString([], {weekday:"long",month:"long",day:"numeric",year:"numeric"});
+    const custom=state.savedApps.find(a=>a.id===id);
+    if(custom){q("#webAppFrame").src=custom.url;q("#openExternal").onclick=()=>window.open(custom.url,"_blank","noopener,noreferrer")}
+  }
+  function renderFiles(body){
+    const list=$("#fileList",body);list.innerHTML=state.files.length?state.files.map((f,i)=>`<button class="file-tile" data-file="${i}"><span>${f.type.startsWith("image")?"🖼️":f.type.startsWith("audio")?"🎵":f.type.startsWith("video")?"🎬":f.type==="application/pdf"?"📕":"📄"}</span>${escapeHTML(f.name)}</button>`).join(""):'<p class="muted">No files loaded yet.</p>';
+    $$("[data-file]",list).forEach(b=>b.onclick=()=>{const f=state.files[Number(b.dataset.file)];if(f.type.startsWith("image")){openApp("photos");const w=state.windows.get("photos");const input=$("#imagePicker",w.el);const dt=new DataTransfer();dt.items.add(f);input.files=dt.files;input.dispatchEvent(new Event("change"))}else if(f.type==="application/pdf"){openApp("pdf");const w=state.windows.get("pdf");const dt=new DataTransfer();dt.items.add(f);const input=$("#pdfPicker",w.el);input.files=dt.files;input.dispatchEvent(new Event("change"))}else if(f.type.startsWith("audio")||f.type.startsWith("video")){openApp("media");state.audioQueue.push(f);const w=state.windows.get("media");$("#mediaPicker",w.el).dispatchEvent(new Event("change"))}else{f.text().then(t=>{openApp("editor");const w=state.windows.get("editor");$("#noteText",w.el).value=t;state.notes=t;savePrefs()})}});
+  }
+  function renderStore(body){const list=$("#storeList",body);list.innerHTML=state.savedApps.length?state.savedApps.map(a=>`<div class="app-card"><span class="app-emoji">🌐</span><div><strong>${escapeHTML(a.name)}</strong><small>${escapeHTML(a.url)}</small></div><button class="soft-button" data-remove="${a.id}">Remove</button></div>`).join(""):'<p class="muted">Your garden is waiting for its first web app.</p>'}
+  function downloadText(name,text){const blob=new Blob([text],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name.toLowerCase().endsWith(".txt")?name:name+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+  async function refreshMonitor(q){
+    q("#monitorWindows").textContent=String(state.windows.size);
+    q("#monitorMemory").textContent=performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576)+" MB (browser estimate)":"Not exposed by this browser";
+    q("#monitorNetwork").textContent=navigator.onLine?"Online":"Offline";
+    try{const e=await navigator.storage?.estimate?.();q("#monitorStorage").textContent=e?`${(e.usage/1048576).toFixed(1)} MB used of ${(e.quota/1048576).toFixed(0)} MB estimated`:"Storage estimate unavailable"}catch{q("#monitorStorage").textContent="Unavailable"}
+  }
+  function togglePanel(which){
+    if(which==="notifications"){$("#notificationPanel").classList.toggle("hidden");$("#startMenu").classList.add("hidden");$("#powerMenu").classList.add("hidden")}
+  }
+  function switchDesktop(n){state.desktop=n;for(const [id,w] of state.windows){w.el.style.display=w.desktop===n&&!w.minimized?"flex":"none"}renderTaskbar();renderDesktopChoices()}
+  function renderDesktopChoices(){
+    $("#desktopChoices").innerHTML=state.desktops.map((d,i)=>`<button class="${i===state.desktop?"selected":""}" data-desktop="${i}">🌿 ${escapeHTML(d)}</button>`).join("");
+    $$("[data-desktop]",$("#desktopChoices")).forEach(b=>b.onclick=()=>{switchDesktop(Number(b.dataset.desktop));$("#desktopSwitcher").classList.add("hidden")});
+  }
+  function lockScreen(){
+    $("#lockScreen").classList.remove("hidden");
+    $("#pinArea").classList.toggle("hidden",!state.pin);
+    $("#unlockSimple").classList.toggle("hidden",!!state.pin);
+    $("#pinInput").value="";
+  }
+  function unlock(){
+    if(state.pin&&$("#pinInput").value!==state.pin){$("#pinMessage").textContent="That PIN doesn't match.";return}
+    $("#lockScreen").classList.add("hidden");$("#pinMessage").textContent="";
+  }
+  function boot(){
+    loadPrefs();applyTheme();renderStart();renderNotifications();updateClock();setInterval(updateClock,1000);
+    const quote=["Take a breath. Let your ideas grow.","Small steps make mighty forests.","Make room for wonder today.","A quiet mind is fertile ground."];$("#forestQuote").textContent=quote[Math.floor(Math.random()*quote.length)];
+    const finish=()=>{$("#boot").classList.add("hidden");$("#desktop").classList.remove("hidden");notify("Welcome to SylvaOS","Your forest desktop is ready.")};
+    $("#skipBoot").onclick=finish;setTimeout(finish,2100);
+    $("#startButton").onclick=()=>{$("#startMenu").classList.toggle("hidden");$("#notificationPanel").classList.add("hidden");$("#powerMenu").classList.add("hidden")};
+    $("#trayNotifications").onclick=()=>togglePanel("notifications");$("#desktopSwitchButton").onclick=()=>{$("#desktopSwitcher").classList.toggle("hidden");renderDesktopChoices()};
+    $("#powerButton").onclick=()=>$("#powerMenu").classList.toggle("hidden");
+    $("#addDesktop").onclick=()=>{if(state.desktops.length>=5){toast("You can create up to five desktops.");return}state.desktops.push("Clearing "+(state.desktops.length+1));renderDesktopChoices()};
+    $("#clearNotifications").onclick=()=>{state.notifications=[];renderNotifications();$("#notificationDot").style.display="none"};
+    $$("[data-open]").forEach(b=>b.addEventListener("click",()=>{openApp(b.dataset.open);$("#startMenu").classList.add("hidden")}));
+    $("#startApps").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b){openApp(b.dataset.open);$("#startMenu").classList.add("hidden")}});
+    $("#appSearch").oninput=e=>{$$(".start-app").forEach(b=>b.style.display=b.dataset.appname.includes(e.target.value.toLowerCase())?"flex":"none")};
+    $$("[data-close-panel]").forEach(b=>b.onclick=()=>$("#notificationPanel").classList.add("hidden"));
+    $$("[data-power]").forEach(b=>b.onclick=()=>{const action=b.dataset.power;$("#powerMenu").classList.add("hidden");if(action==="lock")lockScreen();if(action==="restart"){for(const id of [...state.windows.keys()])closeWindow(id);$("#boot").classList.remove("hidden");$("#desktop").classList.add("hidden");setTimeout(()=>{$("#boot").classList.add("hidden");$("#desktop").classList.remove("hidden");notify("SylvaOS restarted","Welcome back.")},1400)}if(action==="shutdown"){$("#desktop").classList.add("hidden");$("#boot").classList.remove("hidden");$(".boot-brand").textContent="Resting in the forest";$(".boot-subtitle").textContent="You can close this tab when you're ready.";$(".boot-progress").classList.add("hidden");$("#skipBoot").textContent="Wake SylvaOS";$("#skipBoot").onclick=()=>location.reload()}});
+    $("#unlockSimple").onclick=unlock;$("#unlockButton").onclick=unlock;$("#pinInput").onkeydown=e=>{if(e.key==="Enter")unlock()};
+    document.addEventListener("keydown",e=>{
+      if(e.key==="Escape"){["startMenu","notificationPanel","desktopSwitcher","powerMenu"].forEach(id=>$("#"+id).classList.add("hidden"))}
+      if(e.altKey&&e.key==="Tab"){e.preventDefault();const ids=[...state.windows.keys()].filter(id=>state.windows.get(id).desktop===state.desktop);if(ids.length){const i=ids.indexOf(state.active);openApp(ids[(i+1)%ids.length])}}
+      if(e.ctrlKey&&e.altKey&&e.key==="ArrowRight"){switchDesktop(Math.min(state.desktops.length-1,state.desktop+1))}
+      if(e.ctrlKey&&e.altKey&&e.key==="ArrowLeft"){switchDesktop(Math.max(0,state.desktop-1))}
+      if(e.key==="Meta"||e.key==="OS"){e.preventDefault();$("#startMenu").classList.toggle("hidden")}
+    });
+    if(state.pin)notify("Local PIN enabled","Your convenience lock is configured in this browser.");
+    checkForUpdates();
+    setInterval(checkForUpdates,45000);
+    /* Single-file edition: no service worker or external files required. */
+    window.addEventListener("online",()=>notify("Connection restored","You're back online."));
+    window.addEventListener("offline",()=>notify("You're offline","Local applications remain available."));
+    if(matchMedia("(prefers-color-scheme: dark)").addEventListener)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(state.theme==="auto")applyTheme()});
+  }
+  async function checkForUpdates(){
+    if(!location.protocol.startsWith("http")||state.reloadPending)return;
+    try{
+      const r=await fetch(location.href.split("#")[0]+"?build-check="+Date.now(),{cache:"no-store"});
+      if(!r.ok)return;
+      const freshHtml=await r.text();
+      const parsed=new DOMParser().parseFromString(freshHtml,"text/html");
+      const remoteBuild=parsed.querySelector('meta[name="build-version"]')?.content;
+      if(remoteBuild&&remoteBuild!==BUILD){
+        // Notes are persisted to localStorage as the user types, so their draft survives an update reload.
+        if(sessionStorage.getItem("sylvaos-reloaded-build")===data.build)return;
+        state.reloadPending=true;sessionStorage.setItem("sylvaos-reloaded-build",data.build);location.reload();
+      }
+    }catch(e){/* Offline or blocked: keep the current version running. */}
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
